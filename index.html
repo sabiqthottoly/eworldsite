@@ -493,27 +493,13 @@
     <!-- Hero Section  S T A R T -->
     <!-- Hero Section START -->
     <section class="hero-section">
-
-        <!-- Desktop YouTube Video (Highest Quality) -->
         <div class="video-desktop">
-            <iframe
-                    src="https://www.youtube.com/embed/2XbZLqwLZeA?autoplay=1&mute=1&controls=0&loop=1&playlist=2XbZLqwLZeA&vq=hd2160&modestbranding=1&rel=0&playsinline=1&enablejsapi=1"
-                    frameborder="0"
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    allowfullscreen>
-            </iframe>
+            <div id="desktopPlayer"></div>
         </div>
 
-        <!-- Mobile YouTube Shorts Video (Highest Quality) -->
         <div class="video-mobile">
-            <iframe
-                    src="https://www.youtube.com/embed/N0TuzE3LtSc?autoplay=1&mute=1&controls=0&loop=1&playlist=N0TuzE3LtSc&vq=hd2160&modestbranding=1&rel=0&playsinline=1&enablejsapi=1"
-                    frameborder="0"
-                    allow="autoplay; encrypted-media; picture-in-picture"
-                    allowfullscreen>
-            </iframe>
+            <div id="mobilePlayer"></div>
         </div>
-
     </section>
 
 
@@ -1956,6 +1942,67 @@
     <script src="assets/js/wow.min.js"></script>
     <!--<< Main.js >>-->
     <script src="assets/js/main.js"></script>
+    <script>
+        let desktopPlayer, mobilePlayer;
+
+        function onYouTubeIframeAPIReady() {
+            desktopPlayer = new YT.Player('desktopPlayer', {
+                videoId: 'U4BfXX17KJU',
+                playerVars: {
+                    autoplay: 1,
+                    mute: 1,
+                    controls: 0,
+                    loop: 1,
+                    playlist: 'U4BfXX17KJU',
+                    modestbranding: 1,
+                    rel: 0,
+                    playsinline: 1,
+                      
+                },
+                events: {
+                    onReady: e => e.target.playVideo(),
+                    onStateChange: onPlayerStateChange
+                }
+            });
+
+            mobilePlayer = new YT.Player('mobilePlayer', {
+                videoId: '9ARDdX5dr6g',
+                playerVars: {
+                    autoplay: 1,
+                    mute: 1,
+                    controls: 0,
+                    loop: 1,
+                    playlist: '9ARDdX5dr6g',
+                    modestbranding: 1,
+                    rel: 0,
+                    playsinline: 1,
+
+
+                },
+                events: {
+                    onReady: e => e.target.playVideo(),
+                    onStateChange: onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+                event.target.seekTo(0);
+                event.target.playVideo();
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                desktopPlayer?.playVideo();
+                mobilePlayer?.playVideo();
+            }
+        });
+    </script>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
 </body>
 
 </html>
